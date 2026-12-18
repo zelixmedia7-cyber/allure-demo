@@ -1,0 +1,20 @@
+name: Allure report
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write sample test result
+        run: |
+          mkdir -p allure-results
+          echo '{"uuid":"sample-1","name":"Sample login test","status":"passed","start":1767000000000,"stop":1767000001000}' > allure-results/sample-result.json
+      - name: Generate Allure report
+        uses: simple-elf/allure-report-action@master
+        with:
+          allure_results: allure-results
+          allure_report: allure-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
