@@ -1,1 +1,1 @@
-# allure-demo
+Allure demo
